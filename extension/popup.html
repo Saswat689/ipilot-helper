@@ -1,0 +1,311 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        --bg: #faf9f5;
+        --surface: #ffffff;
+        --surface-2: #f4f2ec;
+        --text: #1f1e1b;
+        --muted: #6b6860;
+        --border: #e5e1d8;
+        --accent: #d97757;
+        --accent-hover: #c66142;
+        --accent-text: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 390px;
+        margin: 0;
+        padding: 16px;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          13px/1.45 ui-sans-serif,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+
+      details#settings {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        user-select: none;
+        list-style: none;
+        color: var(--text);
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary::after {
+        content: "▾";
+        float: right;
+        color: var(--muted);
+      }
+
+      details[open] summary::after {
+        content: "▴";
+      }
+
+      .field {
+        margin-top: 10px;
+      }
+
+      .label-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+
+      label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .help-btn {
+        width: 17px;
+        height: 17px;
+        padding: 0;
+        margin: 0;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .help-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: #fdf4f0;
+      }
+
+      .help-panel {
+        display: none;
+        margin-top: 6px;
+        padding: 9px 11px;
+        border-radius: 8px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 11.5px;
+        line-height: 1.5;
+      }
+
+      .help-panel.open {
+        display: block;
+      }
+
+      .help-panel ol {
+        margin: 0;
+        padding-left: 16px;
+      }
+
+      .help-panel li + li {
+        margin-top: 4px;
+      }
+
+      .help-panel a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .help-panel a:hover {
+        text-decoration: underline;
+      }
+
+      input,
+      textarea,
+      button {
+        width: 100%;
+        font: inherit;
+        border-radius: 8px;
+      }
+
+      input {
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        outline: none;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #9e9a91;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.16);
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      button {
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background 0.12s ease,
+          border-color 0.12s ease;
+      }
+
+      button:hover:not(:disabled) {
+        background: var(--surface-2);
+        border-color: #d6d1c6;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      #generate {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+
+      #generate:hover:not(:disabled) {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      #status {
+        margin: 6px 0 8px;
+        min-height: 18px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      textarea {
+        height: 220px;
+        padding: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.45;
+        white-space: pre;
+        resize: vertical;
+        outline: none;
+        margin-bottom: 8px;
+      }
+
+      #copyPseudo {
+        background: var(--surface-2);
+        border-color: var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <details id="settings">
+      <summary>Settings</summary>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="key">Gemini API key</label>
+          <button
+            type="button"
+            id="apiHelpBtn"
+            class="help-btn"
+            aria-expanded="false"
+            aria-controls="apiHelpPanel"
+            title="How to get a Gemini API key"
+          >
+            ?
+          </button>
+        </div>
+        <input
+          id="key"
+          type="password"
+          autocomplete="off"
+          placeholder="AIza..."
+        />
+        <div
+          id="apiHelpPanel"
+          class="help-panel"
+          role="region"
+          aria-label="Google AI Studio API key instructions"
+        >
+          <ol>
+            <li>
+              Open
+              <a
+                href="https://aistudio.google.com/api-keys"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Google AI Studio</a
+              >
+              and sign in with your Google account.
+            </li>
+            <li>
+              Click <strong>Create API key</strong> (or select an existing
+              Google Cloud project).
+            </li>
+            <li>Copy the generated key and paste it into the field above.</li>
+            <li>
+              Keep it private—don't commit it to Git or share screenshots
+              showing it.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="model">Model</label>
+        </div>
+        <input id="model" value="gemini-3.8-flash" />
+      </div>
+    </details>
+
+    <div class="actions">
+      <button id="copyCode">Copy all code</button>
+      <button id="generate">Generate pseudocode</button>
+    </div>
+
+    <div id="status"></div>
+    <textarea id="output" placeholder="Pseudocode appears here"></textarea>
+    <button id="copyPseudo">Copy pseudocode</button>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
