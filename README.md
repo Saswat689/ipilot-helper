@@ -2,13 +2,7 @@
 
 An open-source Chrome extension (Manifest V3) that reads code from iPilot Monaco editors and converts it into structured, plain-English pseudocode using your own Gemini API key.
 
-<p align="center">
-  <a href="https://saswat689.github.io/ipilot-helper/">
-    <img src="docs/assets/demo.gif" alt="iPilot Code to Pseudocode extension demo" width="820" />
-  </a>
-</p>
-
-> **Note:** GitHub's Markdown viewer does not always autoplay `<video>` tags. If it doesn't play inline, [view the live demo on the landing page](https://saswat689.github.io/ipilot-helper/) or open `docs/assets/demo.mp4`.
+<img src="docs/assets/demo.gif" alt="iPilot Code to Pseudocode extension demo" width="820" />
 
 ## Why This Exists
 
