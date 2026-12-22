@@ -1,0 +1,27 @@
+name: Release Extension Zip
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Zip extension contents
+        run: |
+          cd extension
+          zip -r ../ipilot-helper-${GITHUB_REF_NAME}.zip .
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ipilot-helper-*.zip
+          generate_release_notes: true
